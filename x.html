@@ -1,0 +1,217 @@
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>موقعي — صفحة هبوط بسيطة</title>
+  <meta name="description" content="قالب صفحة HTML عربية بسيطة وحديثة مع تصميم متجاوب." />
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --card: #0f1520;
+      --muted: #9fb3c8;
+      --text: #e6edf3;
+      --brand: #56b6f7;
+      --accent: #7ee787;
+      --ring: #3b82f6;
+      --border: #1f2a37;
+      --shadow: 0 10px 25px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f7fafc;
+        --card: #ffffff;
+        --muted: #4b5563;
+        --text: #0f172a;
+        --brand: #2563eb;
+        --accent: #059669;
+        --ring: #2563eb;
+        --border: #e5e7eb;
+        --shadow: 0 8px 24px rgba(2,6,23,.08);
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, "Noto Kufi Arabic", Tahoma, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 80% -20%, rgba(86,182,247,.15), transparent 60%),
+                  radial-gradient(800px 400px at 10% -10%, rgba(126,231,135,.12), transparent 60%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Container */
+    .container { width: min(1100px, 92%); margin-inline: auto; }
+
+    /* Topbar */
+    .topbar { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(8px); background: color-mix(in oklab, var(--bg), transparent 70%); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .2px; }
+    .brand svg { width: 28px; height: 28px; }
+    .nav-links { display: flex; gap: 18px; align-items: center; }
+    .nav a { padding: 8px 12px; border-radius: 999px; }
+    .btn-primary { background: var(--brand); color: white; border-radius: 999px; padding: 10px 16px; box-shadow: var(--shadow); border: none; cursor: pointer; font-weight: 700; }
+    .btn-primary:focus { outline: 3px solid color-mix(in oklab, var(--ring), transparent 60%); outline-offset: 2px; }
+
+    /* Hero */
+    .hero { padding: 72px 0 48px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; align-items: center; }
+    .hero h1 { grid-column: span 7; font-size: clamp(32px, 4vw, 54px); line-height: 1.15; margin: 0 0 12px; }
+    .hero p { grid-column: span 7; margin: 0 0 24px; color: var(--muted); font-size: clamp(16px, 1.8vw, 18px); }
+    .hero .actions { grid-column: span 7; display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero .card { grid-column: span 5; background: linear-gradient(180deg, color-mix(in oklab, var(--card), transparent 10%), var(--card)); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+
+    /* Features */
+    .section { padding: 42px 0; }
+    .section h2 { font-size: clamp(22px, 2.6vw, 32px); margin: 0 0 22px; }
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
+    .feature { grid-column: span 4; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; transition: transform .2s ease, box-shadow .2s ease; }
+    .feature:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .feature h3 { margin: 0 0 10px; font-size: 18px; }
+    .feature p { margin: 0; color: var(--muted); }
+
+    /* About */
+    .about { background: linear-gradient(180deg, color-mix(in oklab, var(--card), transparent 15%), var(--card)); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+
+    /* Contact */
+    form { display: grid; gap: 12px; }
+    .field { display: grid; gap: 6px; }
+    input, textarea { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; color: var(--text); }
+    input:focus, textarea:focus { outline: 3px solid color-mix(in oklab, var(--ring), transparent 70%); border-color: var(--ring); }
+    textarea { min-height: 130px; resize: vertical; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--border); padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero h1, .hero p, .hero .actions, .hero .card { grid-column: 1 / -1; }
+      .feature { grid-column: span 6; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .feature { grid-column: span 12; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav" role="navigation" aria-label="الشريط العلوي">
+      <a class="brand" href="#" aria-label="العودة إلى البداية">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 3l7 4v7c0 3.866-3.582 7-8 7s-8-3.134-8-7V7l9-4z"/>
+        </svg>
+        <span>موقعي</span>
+      </a>
+      <nav class="nav-links" aria-label="روابط القسم">
+        <a href="#features">المميزات</a>
+        <a href="#about">من نحن</a>
+        <a href="#contact">تواصل</a>
+        <a href="#" class="btn-primary">ابدأ الآن</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="home">
+      <h1>ابنِ حضورك على الويب بسهولة وذكاء.</h1>
+      <p>هذا قالب جاهز كبداية لموقعك. سريع، متجاوب، وسهل التعديل — بدون مكاتب خارجية. عدّل النصوص والأقسام حسب احتياجك وانطلق.</p>
+      <div class="actions">
+        <a class="btn-primary" href="#contact">احصل على نسخة</a>
+        <a href="#features">اكتشف المزيد ↓</a>
+      </div>
+      <div class="card" aria-live="polite">
+        <strong>لماذا هذا القالب؟</strong>
+        <ul>
+          <li>تصميم حديث مع وضع نهاري/ليلي تلقائي.</li>
+          <li>RTL عربي بالكامل وخط نظام خفيف.</li>
+          <li>هيكل دلالي يسهل تحسين محركات البحث.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <h2>المميزات</h2>
+      <div class="grid">
+        <article class="feature">
+          <h3>متجاوب بالكامل</h3>
+          <p>يعمل بسلاسة على الجوال، التابلت، وسطح المكتب مع شبكة مرنة.
+          </p>
+        </article>
+        <article class="feature">
+          <h3>أداء عالٍ</h3>
+          <p>بدون مكتبات خارجية أو خطوط ثقيلة—كل شيء في ملف واحد.</p>
+        </article>
+        <article class="feature">
+          <h3>سهل التخصيص</h3>
+          <p>غيّر الألوان والقيم من :root، وأضف أقسامًا كما تريد.</p>
+        </article>
+        <article class="feature">
+          <h3>يمكن البناء عليه</h3>
+          <p>أضف إطار عمل لاحقًا (React/Vue) أو دمج API بسهولة.</p>
+        </article>
+        <article class="feature">
+          <h3>إتاحة عالية</h3>
+          <p>أدوار ARIA وتركيز مرئي واضح لعناصر التحكم.</p>
+        </article>
+        <article class="feature">
+          <h3>منسق لمحركات البحث</h3>
+          <p>عناوين متراتبة ووصف ميتا ونصوص بديلة للرموز.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <h2>من نحن</h2>
+      <p>
+        نحن نؤمن بأن البدايات البسيطة تصنع نتائج كبيرة. هذا القالب يمنحك
+        قاعدة نظيفة لتطلق فكرتك أو مشروعك بسرعة، مع قابلية التطوير لاحقًا.
+      </p>
+    </section>
+
+    <section class="section" id="contact">
+      <h2>تواصل معنا</h2>
+      <form onsubmit="return handleSubmit(event)">
+        <div class="field">
+          <label for="name">الاسم</label>
+          <input id="name" name="name" type="text" placeholder="اسمك الكامل" required />
+        </div>
+        <div class="field">
+          <label for="email">البريد الإلكتروني</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label for="msg">رسالتك</label>
+          <textarea id="msg" name="message" placeholder="اكتب رسالتك هنا" required></textarea>
+        </div>
+        <button class="btn-primary" type="submit">إرسال</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> موقعي — كل الحقوق محفوظة.
+    </div>
+  </footer>
+
+  <script>
+    // تحديث سنة الحقوق تلقائيًا
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // مثال بسيط لمعالجة النموذج (يستبدل لاحقًا بإرسال فعلي)
+    function handleSubmit(e) {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target).entries());
+      alert(`شكرًا يا ${data.name}! تم استلام رسالتك.`);
+      e.target.reset();
+      return false;
+    }
+  </script>
+</body>
+</html>
